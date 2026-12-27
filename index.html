@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Internal Storage Tank Cathodic Protection Calculator — Crude Bottom Brine, Produced-Water &amp; Fire-Water Tanks (API RP 651 / AMPP SP0388 / SP0196) | CathPro</title>
+  <meta name="description" content="Free internal storage tank cathodic protection MTO calculator (API RP 651, AMPP SP0388, AMPP SP0196 &amp; EN 12499): sizes internal floor-mounted HYAL aluminum anodes for crude oil bottom brine &amp; produced-water wash tanks, bare ASTM B843 magnesium anodes for fire/fresh-water tanks, and suspended MMO ICCP strings.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/storage-tank-internal-produced-water-cp-calculator/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Internal Storage Tank Cathodic Protection MTO Calculator (API RP 651 / AMPP SP0388 / AMPP SP0196 / EN 12499)",
+    "inLanguage": "en",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --navy: #0a1b30;
+      --navy-2: #153359;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --target-size: 28px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.56; overflow-wrap: break-word; }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input, .btn) { min-block-size: var(--target-size); font-size: 1rem; }
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #f8fafc; padding: 1.5rem 1rem 1.7rem; border-bottom: 3px solid #10b981; }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; margin-block-end: 1rem; }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .chip { font-size: 0.78rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(110, 231, 183, 0.4); color: #a7f3d0; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 0.85rem; padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22); display: inline-flex; align-items: center; }
+    .nav-links a.wa-top { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.36rem, 2.45vw, 2.02rem); line-height: 1.25; margin-block-end: 0.55rem; }
+    .hero p { color: #cbd5e1; max-inline-size: 980px; margin-block: 0 0.85rem; font-size: 0.95rem; }
+    .scope-banner { background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(110, 231, 183, 0.38); border-inline-start: 4px solid #10b981; padding: 0.75rem 0.95rem; border-radius: 8px; font-size: 0.83rem; color: #e2e8f0; }
+    .scope-banner a { color: #6ee7b7; font-weight: 600; }
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .preset-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; margin-block-end: 1.2rem; }
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.6rem; }
+    .preset-btn { text-align: left; background: #f8fafc; border: 1.5px solid var(--line); border-radius: 8px; padding: 0.65rem 0.8rem; cursor: pointer; }
+    .preset-btn strong { display: block; font-size: 0.88rem; color: var(--ink); margin-block-end: 0.2rem; }
+    .preset-btn span { display: block; font-size: 0.77rem; color: var(--muted); }
+    .preset-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    @media (min-width: 980px) { .grid-main { grid-template-columns: minmax(340px, 435px) minmax(0, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; }
+    .card h2 { font-size: 1.08rem; margin-block-end: 0.85rem; padding-block-end: 0.5rem; border-block-end: 1px solid #e2e8f0; }
+    fieldset { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem; margin: 0 0 0.9rem; min-inline-size: 0; }
+    legend { font-size: 0.82rem; font-weight: 700; color: var(--navy-2); padding-inline: 0.35rem; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.7rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select { inline-size: 100%; padding: 0.48rem 0.6rem; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: var(--ink); }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; background: #f8fafc; }
+    .kpi.gov { background: var(--green-soft); border-color: #86efac; border-inline-start: 4px solid var(--green); }
+    .kpi-lbl { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; }
+    .kpi-sub { font-size: 0.78rem; color: #334155; }
+    .audit-note { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem 0.95rem; font-size: 0.84rem; margin-block-end: 1rem; }
+    .cta-panel { background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: var(--radius); padding: 1rem; margin-block-end: 1.1rem; }
+    .cta-panel h3 { font-size: 1.02rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.86rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.6rem 1rem; border-radius: 7px; font-weight: 700; font-size: 0.88rem; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 250px; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 190px; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #94a3b8; flex: 1 1 150px; }
+    .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--line); border-radius: 8px; }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.83rem;
+      --label-2: "Supply Role & Internal Service";
+      --label-3: "Nominal Dimensions";
+      --label-4: "Unit Gross (kg)";
+      --label-5: "Capacity (kAh)";
+    }
+    caption { text-align: left; padding: 0.65rem 0.8rem; font-weight: 700; background: #f8fafc; border-block-end: 1px solid var(--line); }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #fff; }
+    th, td { padding: 0.6rem 0.72rem; text-align: left; border-block-end: 1px solid #e2e8f0; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #fff; font-weight: 700; }
+    tbody tr.active-tr th, tbody tr.active-tr td { background: #e0f2fe; }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+      td:nth-child(5)::before { content: var(--label-5) ": "; }
+    }
+    .footer-links { margin-block-start: 1.5rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); font-size: 0.83rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: space-between; }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">API RP 651 Internal · AMPP SP0388 Oilfield Tanks · AMPP SP0196 / EN 12499 Water Tanks</span>
+          <span class="chip">Shallow Bottom Brine Throw Check · Fresh-Water Magnesium vs Brine HYAL Guardrail</span>
+        </div>
+        <nav class="nav-links" aria-label="CathPro Storage Tank CP links">
+          <a href="https://dongdongddd2.github.io/">All CP Calculators</a>
+          <a href="https://dongdongddd2.github.io/api-651-storage-tank-cp-calculator/">External Tank Bottom Grid</a>
+          <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">Internal HYAL Anodes</a>
+          <a href="https://www.cathprocp.com/magnesium/magnesium.html">Fresh-Water Mg Anodes</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Hello%20CathPro%2C%20please%20quote%20internal%20storage%20tank%20cathodic%20protection%20anodes">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>Internal Storage Tank Cathodic Protection Calculator: Crude Oil Bottom Brine, Produced-Water &amp; Fire/Fresh-Water Tanks</h1>
+      <p>Calculates wetted internal floor + lower-shell surface area (<code>&pi;D&sup2;/4 + &pi;DH_water</code>), shallow-electrolyte radial throw spacing, and Faraday/Dwight anode MTO for refinery crude-oil bottom brine layers (<code>API RP 651</code>), oilfield produced-water / gun-barrel wash tanks (<code>AMPP SP0388</code>), and plant fire-water / potable-water storage tanks (<code>AMPP SP0196 / EN 12499</code>).</p>
+      <div class="scope-banner">
+        <strong>DNV TAS0000505 Scope, Electrolyte Guardrail &amp; US Mg Terms:</strong> DNV Type Approval Certificate <code>TAS0000505</code> (<a href="https://approvalfinder.dnv.com/api/approval/document?id=TAS0000505" target="_blank" rel="noopener">verify on DNV Approval Finder</a>) <strong>covers HYAL Al-Zn-In sacrificial-anode alloy material only</strong>. High-resistivity fresh/fire water (&rho; &gt; 500 &Omega;&middot;cm) requires bare Magnesium (<code>MG-BARE-17D</code>) or suspended MMO ICCP (<code>MMO-TUB-25x1000</code>, <em>Supplier</em>) rather than Aluminum/Zinc. All MTO weights report <strong>Complete Unit Assembly Gross Weight (kg)</strong>; Magnesium anodes shipped to the USA are quoted strictly on <strong>FOB Qingdao</strong> or <strong>EXW Jiaozuo</strong> terms (buyer handles US AD/CVD duties).
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="preset-box" aria-label="Internal storage tank CP presets">
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="crude_bottom" aria-pressed="true">
+          <strong>1. Refinery Crude Oil Storage Tank Internal Bottom Brine (Ø60 m)</strong>
+          <span>0.9 m settled brine layer (&rho; = 28 &Omega;&middot;cm, 38 &deg;C) · 10-yr T&amp;I cycle · CP-AF-34</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="prod_water" aria-pressed="false">
+          <strong>2. Oilfield Produced-Water / Wash Tank Full Immersion (Ø18 m × 11 m)</strong>
+          <span>AMPP SP0388 · Warm brine 52 &deg;C (&rho; = 18 &Omega;&middot;cm) · 5-yr cycle · CP-AF-21</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="fire_water_mg" aria-pressed="false">
+          <strong>3. Plant Fire-Water / Utility Fresh-Water Tank (Ø24 m × 12 m)</strong>
+          <span>AMPP SP0196 · Fresh water &rho; = 2,600 &Omega;&middot;cm · Bare M1C Mg · MG-BARE-17D</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="clarifier_mmo" aria-pressed="false">
+          <strong>4. Large Clarifier / Demin / Potable Water Tank Suspended MMO ICCP</strong>
+          <span>Ø36 m × 14 m · &rho; = 3,500 &Omega;&middot;cm · 20-yr life · MMO-TUB-25x1000 (Supplier)</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="itForm" class="card" onsubmit="return false;">
+        <h2>1. Internal Tank Geometry, Wetted Water Height &amp; Fluid</h2>
+        <fieldset>
+          <legend>API RP 651 / AMPP SP0388 / SP0196 Parameters</legend>
+          <div class="field-grid">
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="itSku">CathPro Internal Tank Anode</label>
+              <select id="itSku">
+                <option value="CP-AF-34" selected>CP-AF-34 — 10-Yr Crude Tank Floor HYAL Anode (36.8 kg gross · 68.50 kAh)</option>
+                <option value="CP-AF-21">CP-AF-21 — 5-Yr Produced-Water HYAL Anode (23.07 kg gross · 42.35 kAh)</option>
+                <option value="ZHS-21">ZHS-21 — Cold Brine Tank Floor Zinc Anode &lt;=40 °C (21.8 kg gross · 15.90 kAh)</option>
+                <option value="MG-BARE-17D">MG-BARE-17D — Fresh/Fire-Water Bare M1C Magnesium Anode (8.4 kg gross · 8.50 kAh)</option>
+                <option value="MMO-TUB-25x1000">MMO-TUB-25x1000 — Suspended Tubular MMO ICCP Anode (2.2 kg gross · Supplier)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="itTanks">Identical Tanks</label>
+              <input id="itTanks" type="number" min="1" max="40" step="1" value="2">
+            </div>
+            <div class="field">
+              <label for="itDia">Tank Diameter D (m)</label>
+              <input id="itDia" type="number" min="3" max="120" step="1" value="60">
+            </div>
+            <div class="field">
+              <label for="itHw">Wetted Water Height H_w (m)</label>
+              <input id="itHw" type="number" min="0.3" max="30" step="0.1" value="0.9">
+              <small>Crude brine 0.5–1.2 m · Water tank 8–16 m</small>
+            </div>
+            <div class="field">
+              <label for="itFc">Internal Lining Breakdown (%)</label>
+              <input id="itFc" type="number" min="1" max="100" step="1" value="15">
+              <small>Epoxy floor/wall 10–25% · Bare 100%</small>
+            </div>
+            <div class="field">
+              <label for="itRho">Water / Brine &rho; (&Omega;&middot;cm)</label>
+              <input id="itRho" type="number" min="10" max="12000" step="10" value="28">
+              <small>Brine 15–80 · Fresh water 1,500–5,000</small>
+            </div>
+            <div class="field">
+              <label for="itTemp">Fluid Temp (&deg;C)</label>
+              <input id="itTemp" type="number" min="4" max="80" step="1" value="38">
+            </div>
+            <div class="field">
+              <label for="itLife">T&amp;I Overhaul Cycle (Yrs)</label>
+              <input id="itLife" type="number" min="2" max="25" step="1" value="10">
+            </div>
+            <div class="field">
+              <label for="itDest">Destination / Terms</label>
+              <select id="itDest">
+                <option value="CIF Jebel Ali / Dammam / Rotterdam / Singapore" selected>Global Export (CIF / FOB Qingdao)</option>
+                <option value="USA Destination (Magnesium strictly FOB Qingdao / EXW Jiaozuo)">USA (Mg strictly FOB Qingdao / EXW)</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="itResH">
+        <h2 id="itResH">2. Internal Tank Wetted Area, Floor Grid Spacing &amp; Anode MTO</h2>
+        <div class="kpi-grid">
+          <div class="kpi gov">
+            <div class="kpi-lbl">Total Tank Farm Anodes</div>
+            <div class="kpi-val" id="itk1V">—</div>
+            <div class="kpi-sub" id="itk1S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Total Shipment Gross</div>
+            <div class="kpi-val" id="itk2V">—</div>
+            <div class="kpi-sub" id="itk2S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Wetted Area &amp; Current / Tank</div>
+            <div class="kpi-val" id="itk3V">—</div>
+            <div class="kpi-sub" id="itk3S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Throw Grid &amp; Unit Output</div>
+            <div class="kpi-val" id="itk4V">—</div>
+            <div class="kpi-sub" id="itk4S">—</div>
+          </div>
+        </div>
+
+        <div class="audit-note" id="itAudit"></div>
+
+        <div class="cta-panel">
+          <h3>3. Request Internal Storage Tank CP Anode Quote (1-Click WhatsApp)</h3>
+          <p id="itCtaTxt"></p>
+          <div class="btn-row">
+            <a id="itWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello" target="_blank" rel="noopener">WhatsApp Tank Internal MTO (+86 159 7878 1890)</a>
+            <a id="itSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html" target="_blank" rel="noopener">View Official Datasheet</a>
+            <button type="button" id="itCsvBtn" class="btn btn-outline">Export Tank MTO (.CSV)</button>
+            <a id="itMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Email Tank CP Desk</a>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="itCap" class="table-wrapper">
+          <table>
+            <caption id="itCap">4. CathPro Internal Storage Tank Anode Lineup (Complete Unit Assembly Gross Weight)</caption>
+            <thead>
+              <tr>
+                <th scope="col">SKU</th>
+                <th scope="col">Supply Role &amp; Internal Tank Service</th>
+                <th scope="col">Nominal Dimensions</th>
+                <th scope="col">Unit Gross</th>
+                <th scope="col">Capacity</th>
+              </tr>
+            </thead>
+            <tbody id="itBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · Direct Foundry for HYAL Al, ASTM B418 Zn &amp; ASTM B843 Mg · Supplier of MMO ICCP Systems</div>
+      <div>
+        <a href="https://www.cathprocp.com/aluminum-sacrificial-anodes.html">Internal HYAL Tank Anodes</a> ·
+        <a href="https://www.cathprocp.com/magnesium/magnesium.html">Fresh-Water Magnesium Anodes</a> ·
+        <a href="https://www.cathprocp.com/mmo-titanium-ribbon-anode.html">External API 651 MMO Ribbon</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const MODELS = [{"sku": "CP-AF-21", "fluid": "BRINE", "role": "Manufacturer (Direct Foundry)", "name": "Flush Floor-Mount HYAL Al-Zn-In Anode for Crude Oil Tank Bottom Water & Oilfield Produced-Water / Wash Tanks (API RP 651 / AMPP SP0388)", "dims": "600 × 200 × 80 mm (elevated weld/bolt floor tabs)", "gross_kg": 23.07, "kah": 42.35, "L_m": 0.6, "r_m": 0.072, "dv": 0.25, "url": "https://www.cathprocp.com/aluminum-sacrificial-anodes.html"}, {"sku": "CP-AF-34", "fluid": "BRINE", "role": "Manufacturer (Direct Foundry)", "name": "Heavy 10-Year Overhaul Cycle Internal Floor HYAL Aluminum Anode for Large Crude & Slop Storage Tanks (API RP 651)", "dims": "800 × 220 × 90 mm", "gross_kg": 36.8, "kah": 68.5, "L_m": 0.8, "r_m": 0.082, "dv": 0.25, "url": "https://www.cathprocp.com/aluminum-sacrificial-anodes.html"}, {"sku": "ZHS-21", "fluid": "BRINE", "role": "Manufacturer (Direct Foundry)", "name": "ASTM B418 Type I Internal Tank Floor Zinc Anode (Strictly <=40 °C Cold/Ambient Brine & Ballast Water Storage Tanks)", "dims": "450 × 150 × 50 mm", "gross_kg": 21.8, "kah": 15.9, "L_m": 0.45, "r_m": 0.056, "dv": 0.2, "url": "https://www.cathprocp.com/zinc-sacrificial-anodes.html"}, {"sku": "MG-BARE-17D", "fluid": "FRESH", "role": "Manufacturer (Direct Foundry)", "name": "Bare ASTM B843 High-Potential M1C Cast Magnesium Tank Anode (-1.75 V CSE) for Fresh, Fire-Water & Clarifier Tanks (AMPP SP0196 / EN 12499)", "dims": "95 × 95 × 650 mm bare cast D-anode with steel core", "gross_kg": 8.4, "kah": 8.5, "L_m": 0.65, "r_m": 0.054, "dv": 0.9, "url": "https://www.cathprocp.com/magnesium/magnesium.html"}, {"sku": "MMO-TUB-25x1000", "fluid": "ICCP", "role": "Supplier (Documented Project Package)", "name": "Suspended / Flange-Mounted Tubular MMO Titanium ICCP Anode for Deep Potable/Fire-Water & Produced-Water Tanks (AMPP SP0196)", "dims": "Ø25 × 1000 mm + suspension cable", "gross_kg": 2.2, "kah": 2190.0, "L_m": 1.0, "r_m": 0.0125, "dv": 4.0, "url": "https://www.cathprocp.com/mmo-tubular-titanium-anodes.html"}];
+    const PRESETS = {
+      crude_bottom:  { sku: "CP-AF-34",        tanks: 2, D: 60, Hw: 0.9,  fc: 15, rho: 28,   temp: 38, yr: 10 },
+      prod_water:    { sku: "CP-AF-21",        tanks: 3, D: 18, Hw: 11.0, fc: 20, rho: 18,   temp: 52, yr: 5 },
+      fire_water_mg: { sku: "MG-BARE-17D",     tanks: 2, D: 24, Hw: 12.0, fc: 12, rho: 2600, temp: 24, yr: 8 },
+      clarifier_mmo: { sku: "MMO-TUB-25x1000", tanks: 1, D: 36, Hw: 14.0, fc: 18, rho: 3500, temp: 25, yr: 20 }
+    };
+    let lastIt = null;
+
+    function recalcIt() {
+      const sku = document.getElementById("itSku").value;
+      const tanks = Math.max(1, Math.round(Number(document.getElementById("itTanks").value) || 1));
+      const D = Math.max(2, Number(document.getElementById("itDia").value) || 60);
+      const Hw = Math.max(0.2, Number(document.getElementById("itHw").value) || 0.9);
+      const fc = Math.min(1, Math.max(0.01, (Number(document.getElementById("itFc").value) || 15) / 100));
+      const rho = Math.max(10, Number(document.getElementById("itRho").value) || 28);
+      const temp = Math.max(2, Number(document.getElementById("itTemp").value) || 38);
+      const yr = Math.max(1, Number(document.getElementById("itLife").value) || 10);
+      const dest = document.getElementById("itDest").value;
+
+      let m = MODELS.find(x => x.sku === sku) || MODELS[0];
+      let advisory = "";
+      if (rho > 500 && m.fluid === "BRINE") {
+        advisory = ` <strong>Electrolyte Guardrail:</strong> At &rho; = ${rho} &Omega;&middot;cm (fresh/fire water), Al/Zn driving voltage (0.20–0.25 V) cannot polarize the tank; consider switching to <code>MG-BARE-17D</code> (-1.75 V CSE) or <code>MMO-TUB-25x1000</code> ICCP.`;
+      } else if (m.sku === "ZHS-21" && temp > 42) {
+        advisory = ` <strong>Thermal Guardrail:</strong> Above 42–45 &deg;C in warm produced water, switch from Zinc (<code>ZHS-21</code>) to <code>CP-AF-21 / CP-AF-34</code> HYAL Al-Zn-In to prevent potential reversal.`;
+      }
+
+      const aFloor = (Math.PI * D * D) / 4;
+      const aWall = Math.PI * D * Hw;
+      const aWet = aFloor + aWall;
+      const baseJ = rho > 500 ? 35 : (temp > 30 ? 80 + (temp - 30) * 1.1 : 75); // mA/m2 bare steel
+      const iTank = (aWet * fc * baseJ) / 1000;
+      const qTankKah = iTank * yr * 8.766;
+
+      const tempDerate = (m.sku.startsWith("CP-") && temp > 30) ? Math.max(0.68, 1 - 0.007 * (temp - 30)) : 1.0;
+      const uf = m.fluid === "ICCP" ? 1.0 : 0.85;
+      const nMass = Math.ceil(qTankKah / (m.kah * tempDerate * uf));
+
+      const rhoM = rho / 100;
+      const shallowMult = Hw < 1.5 ? 1.35 : 1.0; // Shallow crude bottom water layer increases radial spreading resistance
+      const rDw = ((rhoM / (2 * Math.PI * m.L_m)) * (Math.log((4 * m.L_m) / m.r_m) - 1)) * shallowMult;
+      const iUnit = m.fluid === "ICCP" ? 4.5 : (m.dv / Math.max(0.02, rDw));
+      const nDw = Math.ceil((iTank * 1.20) / Math.max(0.003, iUnit));
+
+      // Shallow bottom brine layers (<1.5 m) also require max ~20 m2/anode floor distribution pitch!
+      const nThrow = (Hw < 1.5 && m.fluid === "BRINE") ? Math.ceil(aFloor / 22.0) : 2;
+      const nPerTank = Math.max(2, nMass, nDw, nThrow);
+      const nTot = nPerTank * tanks;
+      const totGross = nTot * m.gross_kg;
+      const crates = Math.max(1, Math.ceil(totGross / 1500));
+      const pitchM = Math.sqrt(aFloor / nPerTank);
+
+      document.getElementById("itk1V").textContent = `${nTot.toLocaleString("en-US")} pcs`;
+      document.getElementById("itk1S").textContent = `${nPerTank} pcs/tank × ${tanks} tank(s)`;
+      document.getElementById("itk2V").textContent = `${totGross.toLocaleString("en-US", {maximumFractionDigits: 1})} kg`;
+      document.getElementById("itk2S").textContent = `Unit: ${m.gross_kg} kg gross · ${crates} crate(s)`;
+      document.getElementById("itk3V").textContent = `${Math.round(aWet).toLocaleString("en-US")} m²`;
+      document.getElementById("itk3S").textContent = `I_mean = ${iTank.toFixed(2)} A / tank`;
+      document.getElementById("itk4V").textContent = `~${pitchM.toFixed(1)} m pitch`;
+      document.getElementById("itk4S").textContent = `${iUnit >= 1 ? iUnit.toFixed(2) + " A" : (iUnit*1000).toFixed(0) + " mA"}/pc (R=${rDw.toFixed(2)} Ω)`;
+
+      const govReason = (nPerTank === nThrow && nThrow > Math.max(nMass, nDw))
+        ? `Shallow ${Hw} m bottom-water radial throw limit (~22 m&sup2;/anode)`
+        : (nDw > nMass ? "H.B. Dwight current output" : "Faraday charge capacity");
+      document.getElementById("itAudit").innerHTML =
+        `<strong>Internal Tank Governing Check:</strong> Governed by <strong>${govReason}</strong> &mdash; <strong>${nPerTank} pcs/tank (${nTot} pcs total)</strong> of <strong>${m.sku}</strong> (${m.role}), total shipment gross weight <strong>${totGross.toFixed(1)} kg</strong>.` + advisory;
+
+      document.getElementById("itBody").innerHTML = MODELS.map(x => `
+        <tr class="${x.sku === m.sku ? 'active-tr' : ''}">
+          <th scope="row"><a href="${x.url}" target="_blank" rel="noopener">${x.sku}</a></th>
+          <td><strong>${x.role}</strong><br><span style="color:#475569;font-size:0.79rem">${x.name}</span></td>
+          <td>${x.dims}</td>
+          <td><strong>${x.gross_kg.toFixed(2)} kg</strong></td>
+          <td>${x.kah.toFixed(2)} kAh</td>
+        </tr>
+      `).join("");
+
+      const isMg = m.sku.startsWith("MG-");
+      const terms = (dest.includes("USA") && isMg) ? "FOB Qingdao / EXW Jiaozuo (buyer handles US AD/CVD duties)" : dest;
+      const msg = `Hello CathPro, please quote Internal Storage Tank CP Anode MTO (${tanks} x Ø${D} m tanks, H_water=${Hw} m, rho=${rho} Ohm-cm, ${temp} C, ${yr} yrs): ${m.sku} (${m.name}) x ${nTot} pcs (${nPerTank} pcs/tank; Total shipment gross weight: ${totGross.toFixed(1)} kg in ${crates} fumigation-free plywood crates <=1,500 kg). Terms: ${terms}.`;
+      document.getElementById("itCtaTxt").textContent = msg;
+      const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+      document.getElementById("itWaBtn").href = wa;
+      document.getElementById("waTopBtn").href = wa;
+      document.getElementById("itSpecBtn").href = m.url;
+      document.getElementById("itMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent('Internal Storage Tank CP Anode MTO RFQ - ' + m.sku)}&body=${encodeURIComponent(msg)}`;
+
+      lastIt = { m, tanks, D, Hw, nPerTank, nTot, totGross, crates, terms };
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("itSku").value = p.sku;
+        document.getElementById("itTanks").value = p.tanks;
+        document.getElementById("itDia").value = p.D;
+        document.getElementById("itHw").value = p.Hw;
+        document.getElementById("itFc").value = p.fc;
+        document.getElementById("itRho").value = p.rho;
+        document.getElementById("itTemp").value = p.temp;
+        document.getElementById("itLife").value = p.yr;
+        recalcIt();
+      });
+    });
+
+    document.getElementById("itForm").addEventListener("input", recalcIt);
+    document.getElementById("itForm").addEventListener("change", recalcIt);
+    document.getElementById("itCsvBtn").addEventListener("click", () => {
+      if (!lastIt) return;
+      const csv = [
+        "SKU,Tanks,Diameter_m,Water_Height_m,Anodes_Per_Tank,Total_Anodes,Unit_Gross_kg,Total_Gross_kg,Crates,Terms",
+        `${lastIt.m.sku},${lastIt.tanks},${lastIt.D},${lastIt.Hw},${lastIt.nPerTank},${lastIt.nTot},${lastIt.m.gross_kg},${lastIt.totGross.toFixed(1)},${lastIt.crates},"${lastIt.terms}"`
+      ].join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_Internal_Storage_Tank_CP_MTO_${lastIt.m.sku}.csv`;
+      a.click();
+    });
+
+    recalcIt();
+  </script>
+</body>
+</html>
